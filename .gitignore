@@ -1,0 +1,76 @@
+# =============================================================================
+# AlgoXR – .gitignore
+# Repo layout:  CGVR/            <- git root (this file)
+#                 AlgoXR/        <- Unity project
+#                 Blender/       <- .blend source files (Git LFS)
+#                 Docs/, Tools/
+# Based on github/gitignore Unity.gitignore, re-rooted to the AlgoXR/ subfolder.
+# =============================================================================
+
+# ---- Unity generated folders (rebuilt automatically by the Editor) ----------
+/AlgoXR/[Ll]ibrary/
+/AlgoXR/[Tt]emp/
+/AlgoXR/[Oo]bj/
+/AlgoXR/[Ll]ogs/
+/AlgoXR/[Uu]ser[Ss]ettings/
+/AlgoXR/[Mm]emoryCaptures/
+/AlgoXR/[Rr]ecordings/
+
+# ---- Build output -----------------------------------------------------------
+/AlgoXR/[Bb]uild/
+/AlgoXR/[Bb]uilds/
+/Builds/
+*.app
+*.apk
+*.aab
+*.unitypackage
+*.dmg
+
+# ---- Asset Store tools / generated meta for ignored folders -----------------
+/AlgoXR/[Aa]ssets/AssetStoreTools*
+/AlgoXR/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# ---- Auto-generated IDE / solution files ------------------------------------
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# ---- Unity crash / debug output ---------------------------------------------
+sysinfo.txt
+crashlytics-build.properties
+/AlgoXR/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ---- Burst debug info -------------------------------------------------------
+/AlgoXR/[Aa]ssets/*_BurstDebugInformation_DoNotShip*
+
+# ---- Blender auto-backups ---------------------------------------------------
+*.blend1
+*.blend2
+*.blend@
+
+# ---- macOS ------------------------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes

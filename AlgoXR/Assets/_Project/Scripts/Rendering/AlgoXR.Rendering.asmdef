@@ -1,0 +1,19 @@
+{
+    "name": "AlgoXR.Rendering",
+    "rootNamespace": "AlgoXR.Rendering",
+    "references": [
+        "AlgoXR.Algorithms",
+        "AlgoXR.Core",
+        "Unity.TextMeshPro",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

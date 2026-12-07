@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9031479cc5bc14cc29e651bc483826c1, type: 3}
+  m_Name: sutherland-hodgman
+  m_EditorClassIdentifier: AlgoXR.Core::AlgoXR.Core.AlgorithmInfo
+  algorithmId: sutherland-hodgman
+  displayName: "Sutherland\u2013Hodgman Clipping"
+  phase: 2
+  description: Clips a whole polygon to a rectangular window, one window edge at a time. Each pass keeps, drops or adds vertices using four in/out cases.
+  pseudocode:
+  - 'for each window edge E in (Left, Right, Bottom, Top):'
+  - "    output \u2190 empty;  S \u2190 last vertex of input"
+  - '    for each vertex P of input:'
+  - '        S in, P in:    output P'
+  - "        S in, P out:   output I = SP \u2229 E"
+  - '        S out, P in:   output I, then P'
+  - '        S out, P out:  output nothing'
+  - "        S \u2190 P"
+  - "    input \u2190 output"
+  - input is the clipped polygon
+  supportsCompare: 0
+  compareWithId: 
+  usesConnectivity: 0

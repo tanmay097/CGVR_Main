@@ -1,0 +1,35 @@
+{
+    "name": "AlgoXR.Editor",
+    "rootNamespace": "AlgoXR.EditorTools",
+    "references": [
+        "AlgoXR.Algorithms",
+        "AlgoXR.Core",
+        "AlgoXR.Rendering",
+        "AlgoXR.Input",
+        "AlgoXR.UI",
+        "AlgoXR.XR",
+        "AlgoXR.App",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.ARFoundation",
+        "Unity.XR.ARSubsystems",
+        "Unity.XR.CoreUtils",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

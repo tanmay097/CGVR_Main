@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9031479cc5bc14cc29e651bc483826c1, type: 3}
+  m_Name: cohen-sutherland
+  m_EditorClassIdentifier: AlgoXR.Core::AlgoXR.Core.AlgorithmInfo
+  algorithmId: cohen-sutherland
+  displayName: "Cohen\u2013Sutherland Clipping"
+  phase: 2
+  description: Clips a line to a rectangular window using 4-bit region codes so most lines are accepted or rejected with a single bitwise test.
+  pseudocode:
+  - "code0 \u2190 outcode(P0);  code1 \u2190 outcode(P1)"
+  - 'loop:'
+  - "    if (code0 OR code1) = 0000:  accept, draw P0\u2013P1, stop"
+  - "    if (code0 AND code1) \u2260 0000: reject, stop"
+  - "    pick an endpoint P with code \u2260 0000"
+  - '    intersect the line with the edge of P''s first set bit (T, B, R, L)'
+  - '    replace P by the intersection;  recompute its code'
+  supportsCompare: 0
+  compareWithId: 
+  usesConnectivity: 0

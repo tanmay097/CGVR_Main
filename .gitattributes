@@ -1,0 +1,77 @@
+# =============================================================================
+# AlgoXR – .gitattributes
+#  1. Normalise line endings for text (C#, shaders, Unity YAML).
+#  2. Route Unity YAML scenes/prefabs through UnityYAMLMerge (Smart Merge).
+#     The driver path is set per machine by Tools/bootstrap_unity.sh.
+#  3. Store binary assets in Git LFS so the repo history stays small.
+# =============================================================================
+
+* text=auto
+
+# ---- Code & text -------------------------------------------------------------
+*.cs        text diff=csharp eol=lf
+*.asmdef    text eol=lf
+*.asmref    text eol=lf
+*.json      text eol=lf
+*.md        text eol=lf
+*.txt       text eol=lf
+*.sh        text eol=lf
+*.shader    text eol=lf
+*.hlsl      text eol=lf
+*.cginc     text eol=lf
+*.shadergraph    text eol=lf
+*.shadersubgraph text eol=lf
+
+# ---- Unity YAML (Asset Serialization = Force Text) ---------------------------
+# Smart Merge understands Unity's YAML object graph; line merges corrupt scenes.
+*.unity       text eol=lf merge=unityyamlmerge linguist-generated
+*.prefab      text eol=lf merge=unityyamlmerge linguist-generated
+*.asset       text eol=lf merge=unityyamlmerge linguist-generated
+*.mat         text eol=lf merge=unityyamlmerge linguist-generated
+*.anim        text eol=lf merge=unityyamlmerge linguist-generated
+*.controller  text eol=lf merge=unityyamlmerge linguist-generated
+*.overrideController text eol=lf merge=unityyamlmerge linguist-generated
+*.physicMaterial text eol=lf merge=unityyamlmerge linguist-generated
+*.lighting    text eol=lf merge=unityyamlmerge linguist-generated
+*.inputactions text eol=lf
+*.meta        text eol=lf linguist-generated
+
+# Baked lighting data is binary even with Force Text (Phase 3 lab room).
+LightingData.asset filter=lfs diff=lfs merge=lfs -text
+
+# ---- Git LFS: 3D models -------------------------------------------------------
+*.fbx   filter=lfs diff=lfs merge=lfs -text
+*.FBX   filter=lfs diff=lfs merge=lfs -text
+*.obj   filter=lfs diff=lfs merge=lfs -text
+*.glb   filter=lfs diff=lfs merge=lfs -text
+*.gltf  filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+
+# ---- Git LFS: textures / images ----------------------------------------------
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.tga  filter=lfs diff=lfs merge=lfs -text
+*.tif  filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.psd  filter=lfs diff=lfs merge=lfs -text
+*.exr  filter=lfs diff=lfs merge=lfs -text
+*.hdr  filter=lfs diff=lfs merge=lfs -text
+
+# ---- Git LFS: audio / video ---------------------------------------------------
+*.wav  filter=lfs diff=lfs merge=lfs -text
+*.mp3  filter=lfs diff=lfs merge=lfs -text
+*.ogg  filter=lfs diff=lfs merge=lfs -text
+*.mp4  filter=lfs diff=lfs merge=lfs -text
+*.mov  filter=lfs diff=lfs merge=lfs -text
+
+# ---- Git LFS: fonts, baked data, native libs ---------------------------------
+*.ttf   filter=lfs diff=lfs merge=lfs -text
+*.otf   filter=lfs diff=lfs merge=lfs -text
+*.cubemap filter=lfs diff=lfs merge=lfs -text
+*.unitypackage filter=lfs diff=lfs merge=lfs -text
+*.dll   filter=lfs diff=lfs merge=lfs -text
+*.so    filter=lfs diff=lfs merge=lfs -text
+*.dylib filter=lfs diff=lfs merge=lfs -text
+*.bundle filter=lfs diff=lfs merge=lfs -text
+*.pdf   filter=lfs diff=lfs merge=lfs -text

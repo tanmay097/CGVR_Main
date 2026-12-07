@@ -1,0 +1,32 @@
+{
+    "name": "AlgoXR.Tests.PlayMode",
+    "rootNamespace": "AlgoXR.Tests",
+    "references": [
+        "AlgoXR.Algorithms",
+        "AlgoXR.Core",
+        "AlgoXR.Rendering",
+        "AlgoXR.Input",
+        "AlgoXR.UI",
+        "AlgoXR.XR",
+        "AlgoXR.App",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.ARFoundation",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9031479cc5bc14cc29e651bc483826c1, type: 3}
+  m_Name: scanline-fill
+  m_EditorClassIdentifier: AlgoXR.Core::AlgoXR.Core.AlgorithmInfo
+  algorithmId: scanline-fill
+  displayName: Scanline Polygon Fill
+  phase: 2
+  description: Sweeps a horizontal scanline upwards. An Active Edge Table gives the x where the scanline crosses the polygon; pixels between pairs of crossings are filled.
+  pseudocode:
+  - "build edge table ET: each non-horizontal edge \u2192 (ymin, ymax, x at ymin, 1/m)"
+  - "AET \u2190 empty"
+  - "for y \u2190 ymin to ymax \u2212 1:"
+  - '    add edges with ymin = y to AET;  remove edges with ymax = y'
+  - "    sort AET by x  \u2192  x0 \u2264 x1 \u2264 x2 \u2264 \u2026"
+  - "    fill pixels from ceil(x0) to floor(x1), ceil(x2) to floor(x3), \u2026"
+  - "    for each edge in AET:  x \u2190 x + 1/m"
+  - end
+  supportsCompare: 0
+  compareWithId: 
+  usesConnectivity: 0

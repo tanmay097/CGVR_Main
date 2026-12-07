@@ -1,0 +1,25 @@
+{
+    "name": "AlgoXR.Tests.EditMode",
+    "rootNamespace": "AlgoXR.Tests",
+    "references": [
+        "AlgoXR.Algorithms",
+        "AlgoXR.Core",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

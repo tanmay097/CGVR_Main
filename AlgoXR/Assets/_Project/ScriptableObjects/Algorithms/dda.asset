@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9031479cc5bc14cc29e651bc483826c1, type: 3}
+  m_Name: dda
+  m_EditorClassIdentifier: AlgoXR.Core::AlgoXR.Core.AlgorithmInfo
+  algorithmId: dda
+  displayName: DDA Line
+  phase: 1
+  description: 'Digital Differential Analyzer: steps along the faster-changing axis in unit increments and adds the slope to the other axis, rounding to the nearest pixel.'
+  pseudocode:
+  - "dx \u2190 x1 \u2212 x0;  dy \u2190 y1 \u2212 y0"
+  - "steps \u2190 max(|dx|, |dy|)"
+  - "xInc \u2190 dx / steps;  yInc \u2190 dy / steps"
+  - "x \u2190 x0;  y \u2190 y0"
+  - "for k \u2190 0 to steps:"
+  - '    plot(round(x), round(y))'
+  - "    x \u2190 x + xInc;  y \u2190 y + yInc"
+  - end
+  supportsCompare: 1
+  compareWithId: bresenham
+  usesConnectivity: 0

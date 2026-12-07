@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9031479cc5bc14cc29e651bc483826c1, type: 3}
+  m_Name: boundary-fill
+  m_EditorClassIdentifier: AlgoXR.Core::AlgoXR.Core.AlgorithmInfo
+  algorithmId: boundary-fill
+  displayName: Boundary Fill
+  phase: 1
+  description: Starting at a seed, paints outwards until it reaches pixels of the boundary colour. Interior pixels of any other colour are painted over.
+  pseudocode:
+  - 'procedure BoundaryFill(seed, boundaryColour, fillColour):'
+  - '    push(seed)'
+  - '    while stack not empty:'
+  - "        p \u2190 pop()"
+  - "        if colour(p) \u2260 boundaryColour and colour(p) \u2260 fillColour:"
+  - "            colour(p) \u2190 fillColour"
+  - '            push the 4 (or 8) neighbours of p'
+  - end
+  supportsCompare: 0
+  compareWithId: 
+  usesConnectivity: 1

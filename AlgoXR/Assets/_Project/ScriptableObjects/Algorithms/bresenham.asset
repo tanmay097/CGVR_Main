@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9031479cc5bc14cc29e651bc483826c1, type: 3}
+  m_Name: bresenham
+  m_EditorClassIdentifier: AlgoXR.Core::AlgoXR.Core.AlgorithmInfo
+  algorithmId: bresenham
+  displayName: Bresenham Line
+  phase: 1
+  description: 'Integer-only line drawing: a decision parameter p_k tells us whether the next pixel stays on the same row or steps diagonally.'
+  pseudocode:
+  - "dx \u2190 |x1 \u2212 x0|;  dy \u2190 |y1 \u2212 y0|;  sx, sy \u2190 sign of the steps"
+  - '(if dy > dx, swap roles: y becomes the driving axis)'
+  - "p \u2190 2\xB7dy \u2212 dx"
+  - 'repeat dx + 1 times:'
+  - '    plot(x, y)'
+  - '    if p < 0:'
+  - "        p \u2190 p + 2\xB7dy                     (stay on row)"
+  - "    else:  y \u2190 y + sy;  p \u2190 p + 2\xB7dy \u2212 2\xB7dx  (step diagonally)"
+  - "    x \u2190 x + sx"
+  - end
+  supportsCompare: 1
+  compareWithId: dda
+  usesConnectivity: 0

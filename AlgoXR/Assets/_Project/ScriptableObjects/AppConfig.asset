@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fba6b3784d548495a86d3e1905f3cb25, type: 3}
+  m_Name: AppConfig
+  m_EditorClassIdentifier: AlgoXR.Core::AlgoXR.Core.AppConfig
+  minGridSize: 10
+  maxGridSize: 50
+  defaultGridSize: 20
+  cellGap: 0.12
+  cellMesh: {fileID: 0}
+  cellMaterial: {fileID: 2100000, guid: ace4ed73269a8483b8abba6e710934c5, type: 2}
+  boardMaterial: {fileID: 2100000, guid: fb934844512604a188876ed447e045ae, type: 2}
+  overlayMaterial: {fileID: 2100000, guid: af2c0be4a8ee049f1a4b64e2e1ace8fa, type: 2}
+  overlayLineWidth: 0.12
+  labelSize: 0.9
+  desktopBoardSize: 10
+  vrBoardSize: 1.2
+  arBoardSize: 0.4
+  arMinScale: 0.25
+  arMaxScale: 4
+  minStepsPerSecond: 0.5
+  maxStepsPerSecond: 30
+  defaultStepsPerSecond: 3
+  maxCachedSteps: 20000
+  maxRayDistance: 100
+  menuScene: MainMenu
+  desktopScene: Desktop
+  vrScene: VR
+  arScene: AR
+  cameraArScene: CameraAR
+  cellStyles:
+  - tag: 0
+    color: {r: 0.17, g: 0.19, b: 0.24, a: 1}
+    height: 0.12
+  - tag: 1
+    color: {r: 0.2, g: 0.85, b: 1, a: 1}
+    height: 0.7
+  - tag: 2
+    color: {r: 1, g: 0.86, b: 0.2, a: 1}
+    height: 1
+  - tag: 3
+    color: {r: 1, g: 0.3, b: 0.8, a: 1}
+    height: 0.9
+  - tag: 4
+    color: {r: 0.85, g: 0.9, b: 1, a: 1}
+    height: 0.3
+  - tag: 5
+    color: {r: 0.25, g: 0.45, b: 1, a: 1}
+    height: 0.8
+  - tag: 6
+    color: {r: 0.3, g: 0.85, b: 0.4, a: 1}
+    height: 0.45
+  - tag: 7
+    color: {r: 1, g: 0.7, b: 0.2, a: 1}
+    height: 0.6
+  - tag: 8
+    color: {r: 1, g: 0.42, b: 0.18, a: 1}
+    height: 0.6
+  - tag: 9
+    color: {r: 0.95, g: 0.8, b: 0.3, a: 1}
+    height: 0.25
+  - tag: 10
+    color: {r: 0.2, g: 1, b: 0.5, a: 1}
+    height: 0.8
+  - tag: 11
+    color: {r: 1, g: 0.25, b: 0.25, a: 1}
+    height: 0.5
+  - tag: 12
+    color: {r: 0.55, g: 0.58, b: 0.66, a: 1}
+    height: 0.35
+  - tag: 13
+    color: {r: 0.7, g: 0.45, b: 1, a: 1}
+    height: 0.7
+  - tag: 14
+    color: {r: 1, g: 0.25, b: 0.25, a: 1}
+    height: 0.7
+  - tag: 15
+    color: {r: 1, g: 0.8125, b: 0.25, a: 1}
+    height: 0.7
+  - tag: 16
+    color: {r: 0.625, g: 1, b: 0.25, a: 1}
+    height: 0.7
+  - tag: 17
+    color: {r: 0.25, g: 1, b: 0.4375, a: 1}
+    height: 0.7
+  - tag: 18
+    color: {r: 0.25, g: 1, b: 1, a: 1}
+    height: 0.7
+  - tag: 19
+    color: {r: 0.25, g: 0.4375, b: 1, a: 1}
+    height: 0.7
+  - tag: 20
+    color: {r: 0.625, g: 0.25, b: 1, a: 1}
+    height: 0.7
+  - tag: 21
+    color: {r: 1, g: 0.25, b: 0.8125, a: 1}
+    height: 0.7

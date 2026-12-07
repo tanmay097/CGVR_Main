@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9031479cc5bc14cc29e651bc483826c1, type: 3}
+  m_Name: midpoint-circle
+  m_EditorClassIdentifier: AlgoXR.Core::AlgoXR.Core.AlgorithmInfo
+  algorithmId: midpoint-circle
+  displayName: Midpoint Circle
+  phase: 1
+  description: Computes one octant of the circle using the sign of the circle function at a midpoint, then mirrors every pixel into all 8 octants (colour-coded).
+  pseudocode:
+  - "x \u2190 0;  y \u2190 r"
+  - "p \u2190 1 \u2212 r                   (\u2248 5/4 \u2212 r)"
+  - "while x \u2264 y:"
+  - "    plot the 8 symmetric points (\xB1x, \xB1y), (\xB1y, \xB1x)"
+  - "    x \u2190 x + 1"
+  - "    if p < 0:  p \u2190 p + 2x + 1"
+  - "    else:      y \u2190 y \u2212 1;  p \u2190 p + 2x + 1 \u2212 2y"
+  - end
+  supportsCompare: 0
+  compareWithId: 
+  usesConnectivity: 0

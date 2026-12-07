@@ -1,0 +1,27 @@
+{
+    "name": "AlgoXR.App",
+    "rootNamespace": "AlgoXR.App",
+    "references": [
+        "AlgoXR.Algorithms",
+        "AlgoXR.Core",
+        "AlgoXR.Rendering",
+        "AlgoXR.Input",
+        "AlgoXR.UI",
+        "AlgoXR.XR",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.ARFoundation",
+        "Unity.XR.CoreUtils"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
