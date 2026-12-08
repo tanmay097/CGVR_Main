@@ -64,7 +64,18 @@ namespace AlgoXR.Input
                 return false;
             }
             grid = hit.collider.GetComponentInParent<GridView>();
-            return grid != null && grid.TryWorldToCell(hit.point, out cell);
+            if (grid == null) return false;
+
+            // The collider is a thin box, but the cells are drawn on its middle plane. Use where
+            // the ray crosses that plane, not the box's top face — otherwise slanted rays (VR
+            // controllers, low AR viewing angles) land one cell short of the one aimed at.
+            Vector3 point = hit.point;
+            var boardPlane = new Plane(grid.transform.up, grid.transform.position);
+            if (boardPlane.Raycast(ray, out float enter) && enter <= distance)
+            {
+                point = ray.GetPoint(enter);
+            }
+            return grid.TryWorldToCell(point, out cell);
         }
     }
 }

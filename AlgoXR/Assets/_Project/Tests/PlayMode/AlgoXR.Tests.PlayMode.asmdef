@@ -14,7 +14,8 @@
         "Unity.XR.Interaction.Toolkit",
         "Unity.XR.ARFoundation",
         "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

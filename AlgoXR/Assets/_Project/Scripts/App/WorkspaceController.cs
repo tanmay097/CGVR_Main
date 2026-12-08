@@ -352,8 +352,8 @@ namespace AlgoXR.App
             switch (mode)
             {
                 case AppMode.VR:
-                    return "Point a controller ray at the board and pull the trigger to pick cells. " +
-                           "Simulator: hold right mouse to look, WASD to move, T / Y to swap hands.";
+                    return "Point a controller ray at the board and pull the trigger (or grip) to pick cells. " +
+                           "Simulator: left-click = trigger, G = grip, hold right mouse to look, WASD to move, T / Y to swap hands.";
                 case AppMode.AR:
                     return "Tap a detected surface to place the board · tap cells to pick · pinch to scale";
                 case AppMode.CameraAR:

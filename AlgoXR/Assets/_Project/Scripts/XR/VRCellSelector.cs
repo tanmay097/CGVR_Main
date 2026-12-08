@@ -8,12 +8,15 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 namespace AlgoXR.XR
 {
     /// <summary>
-    /// VR: point a controller ray at the board and pull the trigger to select a cell.
+    /// VR: point a controller ray at the board and pull the trigger (or grip) to select a cell.
     ///
-    /// The board has an XRSimpleInteractable (XR Interaction Toolkit). When a ray
-    /// interactor hovers or selects it, we rebuild a Ray from the controller towards
-    /// the ray's end point and hand it to the shared InputRouter — the same code path
-    /// the mouse and AR tap use.
+    /// The board has an XRSimpleInteractable (XR Interaction Toolkit) so controller rays
+    /// hover it. XRI's own "select" is bound to the GRIP only (the trigger is "activate" /
+    /// "UI press"), and the XR Device Simulator maps the left mouse button to the trigger —
+    /// so we don't rely on select events. Instead, while a controller hovers the board we
+    /// read its trigger and grip buttons ourselves, rebuild a Ray from the controller towards
+    /// the ray's end point and hand it to the shared InputRouter — the same code path the
+    /// mouse and AR tap use.
     /// </summary>
     [RequireComponent(typeof(XRSimpleInteractable))]
     public sealed class VRCellSelector : MonoBehaviour
@@ -32,23 +35,16 @@ namespace AlgoXR.XR
 
         private void OnEnable()
         {
-            _interactable.selectEntered.AddListener(OnSelectEntered);
             _interactable.hoverEntered.AddListener(OnHoverEntered);
             _interactable.hoverExited.AddListener(OnHoverExited);
         }
 
         private void OnDisable()
         {
-            _interactable.selectEntered.RemoveListener(OnSelectEntered);
             _interactable.hoverEntered.RemoveListener(OnHoverEntered);
             _interactable.hoverExited.RemoveListener(OnHoverExited);
             _hovering.Clear();
             router?.Hover(null);
-        }
-
-        private void OnSelectEntered(SelectEnterEventArgs args)
-        {
-            router?.TrySelect(RayFrom(args.interactorObject));
         }
 
         private void OnHoverEntered(HoverEnterEventArgs args) => _hovering.Add(args.interactorObject);
@@ -61,10 +57,24 @@ namespace AlgoXR.XR
 
         private void Update()
         {
-            if (_hovering.Count > 0 && router != null)
+            if (_hovering.Count == 0 || router == null) return;
+
+            router.Hover(RayFrom(_hovering[0]));
+            foreach (IXRInteractor interactor in _hovering)
             {
-                router.Hover(RayFrom(_hovering[0]));
+                if (PressedThisFrame(interactor))
+                {
+                    router.TrySelect(RayFrom(interactor));
+                }
             }
+        }
+
+        /// <summary>Trigger or grip went down this frame on the controller behind this interactor.</summary>
+        private static bool PressedThisFrame(IXRInteractor interactor)
+        {
+            if (!(interactor is XRBaseInputInteractor input)) return false;
+            return (input.activateInput != null && input.activateInput.ReadWasPerformedThisFrame()) ||
+                   (input.selectInput != null && input.selectInput.ReadWasPerformedThisFrame());
         }
 
         /// <summary>Ray from the controller towards where its (possibly curved) ray ends.</summary>

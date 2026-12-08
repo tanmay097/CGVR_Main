@@ -127,8 +127,15 @@ namespace AlgoXR.XR
                 ? Quaternion.LookRotation(-toCamera.normalized, Vector3.up)
                 : pose.rotation;
 
-            workspace.SetPositionAndRotation(pose.position, facing);
+            PlaceAt(pose.position, facing);
+        }
+
+        /// <summary>Puts the board at a pose and switches taps to cell picking.</summary>
+        public void PlaceAt(Vector3 position, Quaternion rotation)
+        {
+            workspace.SetPositionAndRotation(position, rotation);
             workspace.gameObject.SetActive(true);
+            Physics.SyncTransforms(); // the very next tap must hit the board where it is drawn
             IsPlaced = true;
             SetPlanesVisible(false);
             Placed?.Invoke();
